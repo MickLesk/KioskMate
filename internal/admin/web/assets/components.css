@@ -1505,6 +1505,7 @@ tr:last-child td {
 .workflow-copy {
   display: grid;
   min-width: 0;
+  flex: 1;
   gap: 3px;
 }
 

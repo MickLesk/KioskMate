@@ -79,7 +79,7 @@ export function renderWorkflows() {
             <label class="inline-check"><input type="checkbox" data-workflow-toggle="${index}" ${rule.disabled ? "" : "checked"}><span>${esc(t("active"))}</span></label>
             <button data-workflow-test="${index}" ${rule.disabled ? "disabled" : ""} title="${esc(dirty ? t("workflowTestSaveFirst") : t("testWorkflowHint"))}">${esc(t("testWorkflow"))}</button>
             <button data-workflow-edit="${index}">${esc(t("edit"))}</button>
-            <button class="danger-ghost" data-workflow-remove="${index}" title="${esc(t("remove"))}" aria-label="${esc(t("remove"))}">&times;</button>
+            <button class="danger-ghost" data-workflow-remove="${index}" title="${esc(t("remove"))}" aria-label="${esc(t("remove"))}">${icon("close", 16)}</button>
           </div>
         </article>`).join("")}</div>` : `<div class="empty">${esc(t("noWorkflows"))}</div>`}
       <details class="workflow-history" data-workflow-history ${state.workflowHistoryOpen ? "open" : ""}>

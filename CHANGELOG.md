@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Admin UI
+- Visual refresh: calmer surfaces with depth, a softer green accent and a gradient on primary buttons, a clearer active state in the sidebar, tabs and phone bottom bar, and unified chips, fields and toasts. Light and dark theme.
+- Page types show coloured icons instead of text codes (HA, CLK, WX …) on the Pages, Programme and wizard views; the page library thumbnails get a colour per type.
+- Hints and warnings on the overview carry an icon and a tinted background per severity; the status tiles (processor, memory, temperature, MQTT) have icons and larger values.
+- On/off settings are drawn as switches (still normal checkboxes for keyboard and forms). Empty states are quiet panels instead of dashed frames, workflow templates get coloured icons, workflow rows are left-aligned again (the text drifted to the middle), the login card floats on a soft glow, and an empty SSH key box no longer shows as a large black area.
+- Phone: the row buttons in Programme no longer get cut off ("Jetzt zeigen", "Ins Grundprogramm"), and the "Active" switch of an insert no longer overlaps its buttons. Time window fields are wide enough for 12-hour browsers.
+
 ## v1.0.0-pre.4
 
 Fourth pre-release: less load on the Raspberry Pi and its SD card, and telemetry that names the page that costs the most. Configs from 1.0.0-pre.3 keep working unchanged.

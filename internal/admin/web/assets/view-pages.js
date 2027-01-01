@@ -3,7 +3,7 @@
 import { openPageWizard, showPageNow, synchronizeKioskWorkflow } from "./actions-kiosk.js";
 import { cloneConfig, esc, formatDuration, isDirty, markDirty, postJSON, renderApp, runAction, state, t, thumbnailImg } from "./app-core.js";
 import { icon } from "./icons.js";
-import { button, collectPages, isLocalSource, normalizePages, sourceLabel, sourceMark } from "./renderers.js";
+import { button, collectPages, isLocalSource, normalizePages, sourceBadge, sourceLabel } from "./renderers.js";
 import { describeInsert } from "./view-program.js";
 import { describeClock } from "./clock.js";
 import { localPageSummary } from "./view-kiosk.js";
@@ -84,7 +84,7 @@ export function renderPages() {
       <section class="card new-page-card" aria-labelledby="new-page-title">
         <div class="head"><div><h3 id="new-page-title">${esc(t("addNewPage"))}</h3><span class="section-kicker">${esc(t("addNewPageHint"))}</span></div></div>
         <div class="body new-page-grid">
-          ${NEW_TYPES.map(([type, label, hint]) => `<button class="new-page-type" data-page-new="${type}"><span class="source-mark">${esc(sourceMark(type))}</span><strong>${esc(t(label))}</strong><small>${esc(t(hint))}</small></button>`).join("")}
+          ${NEW_TYPES.map(([type, label, hint]) => `<button class="new-page-type" data-page-new="${type}">${sourceBadge(type, 20)}<strong>${esc(t(label))}</strong><small>${esc(t(hint))}</small></button>`).join("")}
         </div>
       </section>
       <div class="pages-toolbar">
@@ -99,7 +99,7 @@ export function renderPages() {
         return `<article class="library-card source-${esc(page.source_type)} ${page.disabled ? "disabled" : ""} ${onScreen ? "on-screen" : ""}" data-page-card="${index}" ${matches(page, kinds) ? "" : "hidden"}>
           <div class="library-thumb ${state.thumbnails?.[page.page_id] ? "has-image" : ""}">
             ${thumbnailImg(page.page_id)}
-            <span class="source-mark">${esc(sourceMark(page.source_type))}</span>
+            ${sourceBadge(page.source_type, 30)}
             <span class="library-kind">${esc(sourceLabel(page.source_type))}</span>
             ${onScreen ? `<span class="library-live">${esc(t("onScreenNow"))}</span>` : ""}
             ${checkChip(page)}

@@ -1,0 +1,1159 @@
+/* Visual polish layer: depth, colour accents and typography on top of the
+   base styles. Loads last; only changes how things look, never layout logic
+   the views depend on. Load order: tokens, layout, components, views, polish. */
+
+:root {
+  --bg: #0a0c0d;
+  --panel: #121516;
+  --panel-raised: #191d1e;
+  --panel-soft: #0f1213;
+  --field: #0c0f10;
+  --line: #262b2c;
+  --line-strong: #363d3e;
+  --hairline: rgba(255, 255, 255, 0.06);
+  --hairline-strong: rgba(255, 255, 255, 0.11);
+  --surface-hi: rgba(255, 255, 255, 0.025);
+  --surface-hover: rgba(255, 255, 255, 0.055);
+  --green: #3dd68c;
+  --green-strong: #22b872;
+  --green-soft: #143426;
+  --green-glow: rgba(61, 214, 140, 0.28);
+  --accent-grad: linear-gradient(135deg, #4ee29b 0%, #22b872 100%);
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 10px 30px -18px rgba(0, 0, 0, 0.9);
+  --shadow-pop: 0 18px 48px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --radius: 14px;
+  --radius-sm: 10px;
+  --src-ha: #41bdf5;
+  --src-web: #70b7e8;
+  --src-clock: #3dd68c;
+  --src-weather: #f2b84b;
+  --src-countdown: #ef8fb3;
+  --src-news: #f29a5c;
+  --src-camera: #ef7070;
+  --src-slideshow: #b49cf0;
+  --src-immich: #a98bf5;
+  --src-html: #e6c450;
+}
+
+:root[data-theme="light"] {
+  --bg: #f3f5f4;
+  --panel: #ffffff;
+  --panel-raised: #f6f8f7;
+  --panel-soft: #f9fbfa;
+  --line: #e0e5e2;
+  --line-strong: #c9d1cd;
+  --hairline: rgba(15, 35, 25, 0.08);
+  --hairline-strong: rgba(15, 35, 25, 0.14);
+  --surface-hi: rgba(255, 255, 255, 0.6);
+  --surface-hover: rgba(15, 35, 25, 0.045);
+  --green: #12845a;
+  --green-strong: #0c7049;
+  --green-soft: #dcf3e8;
+  --green-glow: rgba(18, 132, 90, 0.22);
+  --accent-grad: linear-gradient(135deg, #1a9a68 0%, #0c7049 100%);
+  --shadow: 0 1px 2px rgba(20, 35, 28, 0.05), 0 8px 24px -16px rgba(20, 35, 28, 0.18);
+  --shadow-pop: 0 18px 48px -12px rgba(20, 35, 28, 0.25), 0 0 0 1px rgba(15, 35, 25, 0.08);
+  --src-ha: #0b87c2;
+  --src-web: #176f9f;
+  --src-clock: #12845a;
+  --src-weather: #b07510;
+  --src-countdown: #b23a6a;
+  --src-news: #bb5a1c;
+  --src-camera: #c84444;
+  --src-slideshow: #6b4fc0;
+  --src-immich: #7650d8;
+  --src-html: #8d6a0a;
+}
+
+/* ---------- Base ---------- */
+
+body {
+  background:
+    radial-gradient(1200px 520px at 18% -10%, color-mix(in srgb, var(--green) 7%, transparent), transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--green) 35%, transparent);
+}
+
+* {
+  scrollbar-color: var(--line-strong) transparent;
+  scrollbar-width: thin;
+}
+
+.status-tile strong,
+.metric strong,
+time,
+#kiosk-clock {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Shell ---------- */
+
+.sidebar {
+  border-right: 1px solid var(--hairline);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--green) 4%, transparent), transparent 240px),
+    var(--panel-soft);
+}
+
+.brand {
+  min-height: 84px;
+  padding: 22px 20px 18px;
+}
+
+.brand h1 {
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+}
+
+.mark,
+.brand .mark {
+  border-radius: 11px;
+  background: var(--accent-grad);
+  color: #04130b;
+  box-shadow: 0 6px 18px -6px var(--green-glow), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  font-size: 17px;
+}
+
+.nav {
+  gap: 2px;
+  padding: 6px 12px;
+}
+
+.nav-item {
+  position: relative;
+  min-height: 42px;
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  font-weight: 550;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.nav-item .icon {
+  opacity: 0.85;
+}
+
+.nav-item:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.nav-item.active {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--green) 16%, transparent), color-mix(in srgb, var(--green) 5%, transparent));
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--green) 20%, transparent);
+}
+
+.nav-item.active::before {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: -12px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--green);
+  box-shadow: 0 0 12px var(--green-glow);
+  content: "";
+}
+
+.nav-item.active .icon {
+  opacity: 1;
+}
+
+.sidebar-foot {
+  border-top: 1px solid var(--hairline);
+}
+
+.topbar {
+  min-height: 76px;
+  border-bottom: 1px solid var(--hairline);
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  backdrop-filter: saturate(140%) blur(14px);
+}
+
+.title h2 {
+  font-size: 24px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.content {
+  gap: 20px;
+  padding-top: 28px;
+}
+
+.area-tabs {
+  width: fit-content;
+  max-width: 100%;
+  border-color: var(--hairline);
+  border-radius: 12px;
+  background: var(--panel-soft);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.area-tabs button {
+  border-radius: 9px;
+  color: var(--muted);
+  font-weight: 550;
+}
+
+.area-tabs button:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.area-tabs button.active,
+.segmented button.active {
+  background: var(--panel-raised);
+  color: var(--text);
+  box-shadow: 0 1px 0 var(--hairline-strong) inset, 0 2px 8px -2px rgba(0, 0, 0, 0.5);
+}
+
+.area-tabs button.active {
+  color: var(--green);
+}
+
+/* ---------- Buttons and fields ---------- */
+
+button {
+  border-color: var(--hairline-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-hover);
+  font-weight: 550;
+  transition: border-color 140ms ease, background 140ms ease, box-shadow 140ms ease, transform 80ms ease;
+}
+
+button:hover {
+  border-color: color-mix(in srgb, var(--text) 22%, transparent);
+  background: color-mix(in srgb, var(--text) 8%, transparent);
+}
+
+/* Buttons are 550, so "bolder" would jump to 900 inside them. */
+button strong {
+  font-weight: 700;
+}
+
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+button.primary {
+  border-color: transparent;
+  background: var(--accent-grad);
+  color: #04130b;
+  box-shadow: 0 6px 18px -8px var(--green-glow), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  font-weight: 700;
+}
+
+button.primary:hover {
+  border-color: transparent;
+  background: var(--accent-grad);
+  color: #04130b;
+  box-shadow: 0 8px 24px -6px var(--green-glow), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  filter: brightness(1.06);
+}
+
+:root[data-theme="light"] button.primary,
+:root[data-theme="light"] button.primary:hover {
+  color: #ffffff;
+}
+
+button.danger {
+  border-color: transparent;
+  box-shadow: 0 6px 18px -8px color-mix(in srgb, var(--red) 50%, transparent);
+}
+
+button.danger-ghost {
+  border-color: color-mix(in srgb, var(--red) 35%, transparent);
+  background: color-mix(in srgb, var(--red) 6%, transparent);
+}
+
+button.danger-ghost:hover {
+  border-color: color-mix(in srgb, var(--red) 60%, transparent);
+  background: color-mix(in srgb, var(--red) 14%, transparent);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--green) 18%, transparent);
+}
+
+input,
+select,
+textarea {
+  border-color: var(--hairline-strong);
+  border-radius: var(--radius-sm);
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: color-mix(in srgb, var(--green) 60%, transparent);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--green);
+}
+
+label {
+  color: var(--muted);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* ---------- Surfaces ---------- */
+
+.card,
+.data-section,
+.section-toolbar,
+.status-strip,
+.state-banner,
+.library-card {
+  border-color: var(--hairline);
+  background:
+    linear-gradient(180deg, var(--surface-hi), transparent 120px),
+    var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.card .head,
+.data-section-head,
+.section-toolbar {
+  min-height: 64px;
+  padding: 16px 22px;
+  border-bottom-color: var(--hairline);
+}
+
+.card .body,
+.data-section-body,
+.disclosure-body {
+  padding: 20px 22px;
+}
+
+.card h3,
+.data-section h3,
+.section-toolbar h3 {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.section-kicker {
+  margin-top: 4px;
+}
+
+.eyebrow {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.disclosure > summary {
+  min-height: 56px;
+  padding: 18px 22px;
+  color: var(--soft);
+  font-weight: 650;
+  transition: color 140ms ease, background 140ms ease;
+}
+
+.disclosure > summary:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.disclosure[open] > summary {
+  border-bottom-color: var(--hairline);
+  color: var(--text);
+}
+
+.metric {
+  border-color: var(--hairline);
+  border-radius: var(--radius-sm);
+  background: var(--panel-soft);
+}
+
+.notice {
+  border-color: var(--hairline);
+  border-radius: var(--radius-sm);
+}
+
+.notice.warn {
+  background: color-mix(in srgb, var(--amber) 8%, var(--panel));
+}
+
+/* ---------- Chips ---------- */
+
+.chip {
+  min-height: 30px;
+  gap: 6px;
+  border-color: var(--hairline-strong);
+  background: var(--surface-hover);
+  padding: 4px 11px;
+  font-weight: 600;
+}
+
+.chip.ok {
+  border-color: color-mix(in srgb, var(--green) 30%, transparent);
+  background: color-mix(in srgb, var(--green) 10%, transparent);
+}
+
+.chip.warn {
+  border-color: color-mix(in srgb, var(--amber) 30%, transparent);
+  background: color-mix(in srgb, var(--amber) 10%, transparent);
+}
+
+.chip.bad {
+  border-color: color-mix(in srgb, var(--red) 30%, transparent);
+  background: color-mix(in srgb, var(--red) 10%, transparent);
+}
+
+button.chip {
+  min-height: 30px;
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 12px;
+}
+
+.chip .dot {
+  box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 20%, transparent);
+}
+
+.chip.ok .dot {
+  animation: km-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes km-pulse {
+  0%, 100% { box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 22%, transparent); }
+  50% { box-shadow: 0 0 0 5px color-mix(in srgb, currentColor 6%, transparent); }
+}
+
+.version-chip {
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-weight: 500;
+}
+
+/* ---------- Banners ---------- */
+
+.state-banner {
+  gap: 14px;
+  padding: 14px 16px;
+}
+
+.state-indicator {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--muted) 14%, transparent);
+  color: var(--muted);
+}
+
+.state-banner.ok {
+  border-color: color-mix(in srgb, var(--green) 22%, transparent);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--green) 9%, transparent), transparent 60%), var(--panel);
+}
+
+.state-banner.warn {
+  border-color: color-mix(in srgb, var(--amber) 24%, transparent);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--amber) 9%, transparent), transparent 60%), var(--panel);
+}
+
+.state-banner.bad {
+  border-color: color-mix(in srgb, var(--red) 24%, transparent);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--red) 9%, transparent), transparent 60%), var(--panel);
+}
+
+.state-banner.ok .state-indicator {
+  background: color-mix(in srgb, var(--green) 16%, transparent);
+  color: var(--green);
+}
+
+.state-banner.warn .state-indicator {
+  background: color-mix(in srgb, var(--amber) 16%, transparent);
+  color: var(--amber);
+}
+
+.state-banner.bad .state-indicator {
+  background: color-mix(in srgb, var(--red) 16%, transparent);
+  color: var(--red);
+}
+
+.state-banner strong {
+  font-weight: 650;
+}
+
+.update-notice {
+  gap: 14px;
+  border-color: color-mix(in srgb, var(--amber) 26%, transparent);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--amber) 11%, transparent), transparent 70%), var(--panel);
+  box-shadow: var(--shadow);
+  padding: 14px 16px;
+}
+
+.update-notice > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.update-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  place-items: center;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--amber) 16%, transparent);
+  color: var(--amber);
+}
+
+@media (max-width: 640px) {
+  .update-icon {
+    display: none;
+  }
+}
+
+/* ---------- Status tiles ---------- */
+
+.status-strip {
+  gap: 0;
+}
+
+.status-tile {
+  gap: 4px;
+  padding: 16px 18px;
+  border-right-color: var(--hairline);
+  border-bottom-color: var(--hairline);
+}
+
+.status-tile.has-icon {
+  grid-template-columns: 36px minmax(0, 1fr);
+  column-gap: 12px;
+}
+
+.status-tile.has-icon > span,
+.status-tile.has-icon > strong,
+.status-tile.has-icon > small {
+  grid-column: 2;
+}
+
+.status-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  grid-row: 1 / span 3;
+  align-self: center;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--surface-hover);
+  color: var(--soft);
+}
+
+.status-tile.ok .status-icon {
+  background: color-mix(in srgb, var(--green) 14%, transparent);
+  color: var(--green);
+}
+
+.status-tile.warn .status-icon {
+  background: color-mix(in srgb, var(--amber) 14%, transparent);
+  color: var(--amber);
+}
+
+.status-tile.bad .status-icon {
+  background: color-mix(in srgb, var(--red) 14%, transparent);
+  color: var(--red);
+}
+
+.status-tile span {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.status-tile strong {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+/* ---------- Dashboard ---------- */
+
+.now-title {
+  font-size: 28px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.preview-shell {
+  background:
+    radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--green) 5%, transparent), transparent 70%),
+    var(--panel-soft);
+}
+
+.preview-shell .empty {
+  border-color: var(--hairline-strong);
+  border-radius: var(--radius-sm);
+}
+
+.live-card .preview-meta {
+  border-top-color: var(--hairline);
+}
+
+.up-next li {
+  border-bottom-color: var(--hairline);
+}
+
+/* ---------- Source badges ---------- */
+
+.source-mark {
+  --src: var(--src-web);
+  width: 36px;
+  height: 36px;
+  border: 1px solid color-mix(in srgb, var(--src) 28%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--src) 13%, transparent);
+  color: var(--src);
+}
+
+.src-home_assistant { --src: var(--src-ha); }
+.src-url { --src: var(--src-web); }
+.src-clock { --src: var(--src-clock); }
+.src-weather { --src: var(--src-weather); }
+.src-countdown { --src: var(--src-countdown); }
+.src-news { --src: var(--src-news); }
+.src-camera { --src: var(--src-camera); }
+.src-slideshow { --src: var(--src-slideshow); }
+.src-immich { --src: var(--src-immich); }
+.src-html { --src: var(--src-html); }
+
+.new-page-type {
+  gap: 8px;
+  border-color: var(--hairline);
+  border-radius: var(--radius);
+  background: var(--panel-soft);
+  padding: 16px;
+}
+
+.new-page-type:hover {
+  border-color: var(--hairline-strong);
+  background: var(--panel-raised);
+  box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.8);
+  transform: translateY(-1px);
+}
+
+.new-page-type .source-mark {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 4px;
+}
+
+.new-page-type strong {
+  font-size: 14px;
+}
+
+/* Page library thumbnails: a colour wash per source with a large icon. */
+.library-card {
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.library-card:hover {
+  border-color: var(--hairline-strong);
+  box-shadow: 0 16px 36px -18px rgba(0, 0, 0, 0.85);
+}
+
+.library-thumb,
+.source-home_assistant .library-thumb,
+.source-url .library-thumb,
+.source-slideshow .library-thumb,
+.source-html .library-thumb {
+  --src: var(--src-web);
+  border-bottom: 1px solid var(--hairline);
+  background:
+    radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--src) 22%, transparent), transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--src) 6%, var(--panel-soft)), var(--panel-soft));
+}
+
+.library-card:has(.src-home_assistant) .library-thumb { --src: var(--src-ha); }
+.library-card:has(.src-clock) .library-thumb { --src: var(--src-clock); }
+.library-card:has(.src-weather) .library-thumb { --src: var(--src-weather); }
+.library-card:has(.src-countdown) .library-thumb { --src: var(--src-countdown); }
+.library-card:has(.src-news) .library-thumb { --src: var(--src-news); }
+.library-card:has(.src-camera) .library-thumb { --src: var(--src-camera); }
+.library-card:has(.src-slideshow) .library-thumb { --src: var(--src-slideshow); }
+.library-card:has(.src-immich) .library-thumb { --src: var(--src-immich); }
+.library-card:has(.src-html) .library-thumb { --src: var(--src-html); }
+
+.library-thumb .source-mark {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--src) 16%, var(--panel));
+  box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--src) 45%, transparent);
+}
+
+.library-kind,
+.library-live {
+  border: 1px solid var(--hairline);
+  backdrop-filter: blur(6px);
+  font-weight: 600;
+}
+
+.library-body strong {
+  font-weight: 700;
+}
+
+.review-visual {
+  border-color: var(--hairline-strong);
+  border-radius: var(--radius);
+}
+
+.review-visual .source-mark {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+}
+
+/* ---------- Program ---------- */
+
+.base-row {
+  border-color: var(--hairline);
+  border-radius: 12px;
+  background: var(--panel-soft);
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.base-row:hover {
+  border-color: var(--hairline-strong);
+  background: var(--panel-raised);
+}
+
+.base-row .step-number {
+  border-radius: 8px;
+  background: var(--surface-hover);
+  font-variant-numeric: tabular-nums;
+}
+
+.mode-chip {
+  padding: 4px 10px;
+}
+
+.window-strip {
+  height: 5px;
+  background: var(--surface-hover);
+}
+
+.window-strip i {
+  border-radius: 3px;
+  background: var(--accent-grad);
+}
+
+.insert-card {
+  border-color: var(--hairline);
+  border-radius: 12px;
+  background: var(--panel-soft);
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.insert-card:hover {
+  border-color: var(--hairline-strong);
+  background: var(--panel-raised);
+}
+
+.segmented {
+  border-color: var(--hairline);
+  border-radius: 11px;
+  background: var(--panel-soft);
+}
+
+.segmented button {
+  border-radius: 8px;
+}
+
+.mini-switch::after {
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.mini-switch:has(input:checked)::before {
+  background: var(--accent-grad);
+  box-shadow: 0 0 10px -2px var(--green-glow);
+}
+
+/* ---------- Tables, logs ---------- */
+
+th {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+td,
+th {
+  border-bottom-color: var(--hairline);
+}
+
+tbody tr:hover td {
+  background: var(--surface-hover);
+}
+
+.jsonbox,
+.log-output,
+.terminal-command {
+  border-color: var(--hairline);
+  border-radius: var(--radius-sm);
+}
+
+
+/* ---------- Round 2: switches, empty states, templates, login ---------- */
+
+/* On/off settings look like switches. Still real checkboxes for forms,
+   keyboard and tests. */
+.switch input[type="checkbox"],
+.inline-check input[type="checkbox"] {
+  position: relative;
+  width: 38px;
+  min-width: 38px;
+  height: 22px;
+  min-height: 22px;
+  margin: 0;
+  flex: 0 0 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--line-strong);
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: background 150ms ease, box-shadow 150ms ease;
+}
+
+.switch input[type="checkbox"]::after,
+.inline-check input[type="checkbox"]::after {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  content: "";
+  transition: transform 150ms ease;
+}
+
+.switch input[type="checkbox"]:checked,
+.inline-check input[type="checkbox"]:checked {
+  background: var(--accent-grad);
+  box-shadow: 0 0 10px -2px var(--green-glow);
+}
+
+.switch input[type="checkbox"]:checked::after,
+.inline-check input[type="checkbox"]:checked::after {
+  transform: translateX(16px);
+}
+
+.switch input[type="checkbox"]:disabled,
+.inline-check input[type="checkbox"]:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.switch {
+  min-height: 48px;
+  border-color: var(--hairline);
+  border-radius: var(--radius-sm);
+  background: var(--panel-soft);
+  color: var(--soft);
+  font-size: 13px;
+  font-weight: 550;
+  transition: border-color 140ms ease;
+}
+
+.switch:hover {
+  border-color: var(--hairline-strong);
+}
+
+.switch:has(input:checked) {
+  color: var(--text);
+}
+
+/* Empty states: quiet panel instead of a dashed frame. */
+.empty {
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  background:
+    radial-gradient(60% 120% at 50% 0%, var(--surface-hover), transparent 70%),
+    var(--panel-soft);
+  padding: 22px;
+  line-height: 1.5;
+}
+
+.empty strong {
+  color: var(--soft);
+}
+
+.unsupported-control {
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  background: var(--panel-soft);
+  opacity: 0.8;
+}
+
+/* Workflow templates: solid cards with a coloured icon bubble. */
+.template-tile {
+  --tpl: var(--green);
+  gap: 6px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  padding: 16px;
+  transition: border-color 140ms ease, background 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+}
+
+.template-tile:nth-child(6n + 1) { --tpl: var(--src-camera); }
+.template-tile:nth-child(6n + 2) { --tpl: var(--src-slideshow); }
+.template-tile:nth-child(6n + 3) { --tpl: var(--src-weather); }
+.template-tile:nth-child(6n + 4) { --tpl: var(--src-ha); }
+.template-tile:nth-child(6n + 5) { --tpl: var(--src-countdown); }
+.template-tile:nth-child(6n + 6) { --tpl: var(--src-clock); }
+
+.template-tile .icon {
+  box-sizing: content-box;
+  margin-bottom: 6px;
+  padding: 9px;
+  border: 1px solid color-mix(in srgb, var(--tpl) 28%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--tpl) 13%, transparent);
+  color: var(--tpl);
+}
+
+.template-tile:hover {
+  border-color: var(--hairline-strong);
+  border-style: solid;
+  background: var(--panel-raised);
+  box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.8);
+  transform: translateY(-1px);
+}
+
+/* Login: the card floats on a soft glow. */
+.login-shell {
+  background:
+    radial-gradient(700px 420px at 50% 30%, color-mix(in srgb, var(--green) 10%, transparent), transparent 70%),
+    radial-gradient(900px 600px at 85% 110%, color-mix(in srgb, var(--blue) 6%, transparent), transparent 70%),
+    var(--bg);
+}
+
+.login-card,
+.fatal-card {
+  border-color: var(--hairline-strong);
+  border-radius: 18px;
+  background:
+    linear-gradient(180deg, var(--surface-hi), transparent 160px),
+    var(--panel);
+  box-shadow: var(--shadow-pop);
+}
+
+.login-header .mark {
+  width: 42px;
+  height: 42px;
+  flex-basis: 42px;
+  border-radius: 12px;
+  font-size: 19px;
+}
+
+.login-title h1 {
+  letter-spacing: -0.02em;
+}
+
+.login-submit {
+  min-height: 46px;
+}
+
+/* Setup wizard and modals: step dots with progress colour. */
+.modal-head,
+.modal-foot {
+  border-color: var(--hairline);
+}
+
+.wizard-progress span,
+.setup-steps span {
+  transition: background 140ms ease, border-color 140ms ease;
+}
+
+/* Console boxes keep their dark terminal look, with an inset edge. An
+   empty one (no SSH key yet) takes no space. */
+.terminal,
+.logbox,
+.jsonbox {
+  border-color: rgba(255, 255, 255, 0.07);
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.terminal:empty {
+  display: none;
+}
+
+/* ---------- Floating things ---------- */
+
+.toasts {
+  bottom: 84px;
+}
+
+.toast {
+  border-color: var(--hairline-strong);
+  border-left-width: 3px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--panel-raised) 94%, transparent);
+  box-shadow: var(--shadow-pop);
+  backdrop-filter: blur(12px);
+  animation: km-toast-in 180ms ease-out;
+}
+
+@keyframes km-toast-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.save-bar {
+  border-color: var(--hairline-strong);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--panel-raised) 88%, transparent);
+  box-shadow: var(--shadow-pop);
+  backdrop-filter: saturate(140%) blur(14px);
+}
+
+.save-bar.dirty {
+  border-color: color-mix(in srgb, var(--amber) 55%, transparent);
+  box-shadow: var(--shadow-pop), 0 0 0 4px color-mix(in srgb, var(--amber) 8%, transparent);
+}
+
+.modal-backdrop {
+  backdrop-filter: blur(4px);
+}
+
+.modal {
+  border-color: var(--hairline-strong);
+  border-radius: 18px;
+  box-shadow: var(--shadow-pop);
+}
+
+/* ---------- Phone ---------- */
+
+@media (max-width: 760px) {
+  .topbar {
+    min-height: 60px;
+  }
+
+  .title h2 {
+    font-size: 20px;
+  }
+
+  .toasts {
+    bottom: calc(150px + env(safe-area-inset-bottom));
+  }
+
+  .bottom-nav {
+    border-top-color: var(--hairline);
+    background: color-mix(in srgb, var(--panel-soft) 86%, transparent);
+    backdrop-filter: saturate(140%) blur(16px);
+  }
+
+  .bottom-nav button {
+    position: relative;
+  }
+
+  .bottom-nav button.active::before {
+    position: absolute;
+    top: 4px;
+    width: 44px;
+    height: 30px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--green) 14%, transparent);
+    content: "";
+  }
+
+  .bottom-nav button .icon {
+    position: relative;
+  }
+
+  .nav-item.active::before {
+    left: -12px;
+  }
+
+  .area-tabs {
+    width: 100%;
+  }
+
+  /* Row actions wrap instead of clipping "Jetzt zeigen" / "Ins Grundprogramm". */
+  .base-actions,
+  .other-pages li .actions {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .base-actions > button:not(.icon-button) {
+    flex: 1 1 calc(50% - 4px);
+  }
+
+  .other-pages li .actions button {
+    flex: 1 1 auto;
+  }
+
+  .base-actions > .icon-button {
+    flex: 0 0 40px;
+  }
+
+  .base-actions > button:not(.icon-button) + .icon-button {
+    margin-left: auto;
+  }
+
+  /* Insert cards: "Aktiv" on its own line, buttons below, no overlap. */
+  .insert-card .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .insert-card .actions > .inline-check {
+    flex: 1 1 100%;
+  }
+
+  .insert-card .actions > button {
+    min-width: 0;
+    flex: 1 1 0;
+  }
+
+  .insert-card .actions > button.danger-ghost {
+    flex: 0 0 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip.ok .dot,
+  .toast {
+    animation: none;
+  }
+
+  button:active:not(:disabled),
+  .new-page-type:hover {
+    transform: none;
+  }
+}

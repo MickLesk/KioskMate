@@ -1,6 +1,6 @@
 import { bindBrowserButtons, clearSnapshot } from "./actions-core.js";
 import { KIOSK_VIEWS, checked, clearDirty, cloneConfig, closeModal, durationToNs, esc, field, getJSON, markDirty, modalRoot, offerUndo, openModal, postJSON, recordAction, refreshCore, renderApp, request, runAction, saveConfig, secondsToDuration, selectHtml, state, switchHtml, t, toast, val } from "./app-core.js";
-import { LOCAL_SOURCES, button, collectPages, collectRotation, collectRules, isLocalSource, normalizePages, sourceLabel, sourceMark, validatePages, validateScheduler, validationError } from "./renderers.js";
+import { LOCAL_SOURCES, button, collectPages, collectRotation, collectRules, isLocalSource, normalizePages, sourceLabel, sourceBadge, validatePages, validateScheduler, validationError } from "./renderers.js";
 import { bindWorkflows } from "./workflows.js";
 import { clockField, isSunClock, readClock } from "./clock.js";
 import { absolutePageIndexFromEnabled, displayModeLabel, enabledPageIndexFromAbsolute, pageTimingLabel, selectedKioskPageIndex } from "./view-kiosk.js";
@@ -223,7 +223,7 @@ export function bindKiosk() {
         const nextIndex = wizard.index === null ? Math.min(wizard.insertAt, pages.length - 1) : (wizard.index + 1) % Math.max(1, pages.length);
         const next = pages[nextIndex];
         return `<div class="wizard-review">
-          <div class="review-visual"><span>${esc(sourceMark(page.source_type))}</span><strong>${esc(page.name)}</strong><small>${esc(isLocalSource(page.source_type) ? sourceLabel(page.source_type) : page.url)}</small></div>
+          <div class="review-visual">${sourceBadge(page.source_type, 28)}<strong>${esc(page.name)}</strong><small>${esc(isLocalSource(page.source_type) ? sourceLabel(page.source_type) : page.url)}</small></div>
           <dl><div><dt>${esc(t("displayMode"))}</dt><dd>${esc(displayModeLabel(page.display_mode))}</dd></div><div><dt>${esc(t("timing"))}</dt><dd>${esc(pageTimingLabel(page))}</dd></div><div><dt>${esc(t("nextPage"))}</dt><dd>${esc(next?.name || (pages.length ? pages[0]?.name : t("loop")))}</dd></div><div><dt>${esc(t("brightness"))}</dt><dd>${esc(page.display_options?.brightness ?? 100)}%</dd></div></dl>
           <div class="wizard-summary">${esc(t("workflowReview").replace("{name}", page.name).replace("{timing}", pageTimingLabel(page)).replace("{next}", next?.name || t("loop")))}</div>
         </div>`;
