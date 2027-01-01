@@ -234,6 +234,11 @@ button:hover {
   background: color-mix(in srgb, var(--text) 8%, transparent);
 }
 
+/* Buttons are 550, so "bolder" would jump to 900 inside them. */
+button strong {
+  font-weight: 700;
+}
+
 button:active:not(:disabled) {
   transform: translateY(1px);
 }
@@ -814,6 +819,196 @@ tbody tr:hover td {
 .terminal-command {
   border-color: var(--hairline);
   border-radius: var(--radius-sm);
+}
+
+
+/* ---------- Round 2: switches, empty states, templates, login ---------- */
+
+/* On/off settings look like switches. Still real checkboxes for forms,
+   keyboard and tests. */
+.switch input[type="checkbox"],
+.inline-check input[type="checkbox"] {
+  position: relative;
+  width: 38px;
+  min-width: 38px;
+  height: 22px;
+  min-height: 22px;
+  margin: 0;
+  flex: 0 0 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--line-strong);
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: background 150ms ease, box-shadow 150ms ease;
+}
+
+.switch input[type="checkbox"]::after,
+.inline-check input[type="checkbox"]::after {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  content: "";
+  transition: transform 150ms ease;
+}
+
+.switch input[type="checkbox"]:checked,
+.inline-check input[type="checkbox"]:checked {
+  background: var(--accent-grad);
+  box-shadow: 0 0 10px -2px var(--green-glow);
+}
+
+.switch input[type="checkbox"]:checked::after,
+.inline-check input[type="checkbox"]:checked::after {
+  transform: translateX(16px);
+}
+
+.switch input[type="checkbox"]:disabled,
+.inline-check input[type="checkbox"]:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.switch {
+  min-height: 48px;
+  border-color: var(--hairline);
+  border-radius: var(--radius-sm);
+  background: var(--panel-soft);
+  color: var(--soft);
+  font-size: 13px;
+  font-weight: 550;
+  transition: border-color 140ms ease;
+}
+
+.switch:hover {
+  border-color: var(--hairline-strong);
+}
+
+.switch:has(input:checked) {
+  color: var(--text);
+}
+
+/* Empty states: quiet panel instead of a dashed frame. */
+.empty {
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  background:
+    radial-gradient(60% 120% at 50% 0%, var(--surface-hover), transparent 70%),
+    var(--panel-soft);
+  padding: 22px;
+  line-height: 1.5;
+}
+
+.empty strong {
+  color: var(--soft);
+}
+
+.unsupported-control {
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  background: var(--panel-soft);
+  opacity: 0.8;
+}
+
+/* Workflow templates: solid cards with a coloured icon bubble. */
+.template-tile {
+  --tpl: var(--green);
+  gap: 6px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  padding: 16px;
+  transition: border-color 140ms ease, background 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+}
+
+.template-tile:nth-child(6n + 1) { --tpl: var(--src-camera); }
+.template-tile:nth-child(6n + 2) { --tpl: var(--src-slideshow); }
+.template-tile:nth-child(6n + 3) { --tpl: var(--src-weather); }
+.template-tile:nth-child(6n + 4) { --tpl: var(--src-ha); }
+.template-tile:nth-child(6n + 5) { --tpl: var(--src-countdown); }
+.template-tile:nth-child(6n + 6) { --tpl: var(--src-clock); }
+
+.template-tile .icon {
+  box-sizing: content-box;
+  margin-bottom: 6px;
+  padding: 9px;
+  border: 1px solid color-mix(in srgb, var(--tpl) 28%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--tpl) 13%, transparent);
+  color: var(--tpl);
+}
+
+.template-tile:hover {
+  border-color: var(--hairline-strong);
+  border-style: solid;
+  background: var(--panel-raised);
+  box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.8);
+  transform: translateY(-1px);
+}
+
+/* Login: the card floats on a soft glow. */
+.login-shell {
+  background:
+    radial-gradient(700px 420px at 50% 30%, color-mix(in srgb, var(--green) 10%, transparent), transparent 70%),
+    radial-gradient(900px 600px at 85% 110%, color-mix(in srgb, var(--blue) 6%, transparent), transparent 70%),
+    var(--bg);
+}
+
+.login-card,
+.fatal-card {
+  border-color: var(--hairline-strong);
+  border-radius: 18px;
+  background:
+    linear-gradient(180deg, var(--surface-hi), transparent 160px),
+    var(--panel);
+  box-shadow: var(--shadow-pop);
+}
+
+.login-header .mark {
+  width: 42px;
+  height: 42px;
+  flex-basis: 42px;
+  border-radius: 12px;
+  font-size: 19px;
+}
+
+.login-title h1 {
+  letter-spacing: -0.02em;
+}
+
+.login-submit {
+  min-height: 46px;
+}
+
+/* Setup wizard and modals: step dots with progress colour. */
+.modal-head,
+.modal-foot {
+  border-color: var(--hairline);
+}
+
+.wizard-progress span,
+.setup-steps span {
+  transition: background 140ms ease, border-color 140ms ease;
+}
+
+/* Console boxes keep their dark terminal look, with an inset edge. An
+   empty one (no SSH key yet) takes no space. */
+.terminal,
+.logbox,
+.jsonbox {
+  border-color: rgba(255, 255, 255, 0.07);
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.terminal:empty {
+  display: none;
 }
 
 /* ---------- Floating things ---------- */
