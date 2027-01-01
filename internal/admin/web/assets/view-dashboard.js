@@ -85,13 +85,13 @@ export function renderDashboard() {
 
       <section class="status-strip" aria-label="${esc(t("status"))}">
         ${browser.running
-          ? statusTile(t("processorLoad"), cpuShare(stats.cpu_percent), Number(cpuShareValue(stats.cpu_percent) || 0) > 75 ? "warn" : "", `${cpuCoresUsed(stats.cpu_percent)} · ${formatValue(stats.rss_mb, " MB RAM")}`)
-          : statusTile(t("processorLoad"), "–", "", t("browserNotRunningShort"))}
-        ${statusTile(t("memory"), formatValue(hw.system?.memory_usage_percent, " %"), Number(hw.system?.memory_usage_percent || 0) > 85 ? "warn" : "", formatValue(hw.system?.memory_size_gib, " GiB"))}
+          ? statusTile(t("processorLoad"), cpuShare(stats.cpu_percent), Number(cpuShareValue(stats.cpu_percent) || 0) > 75 ? "warn" : "", `${cpuCoresUsed(stats.cpu_percent)} · ${formatValue(stats.rss_mb, " MB RAM")}`, "cpu")
+          : statusTile(t("processorLoad"), "–", "", t("browserNotRunningShort"), "cpu")}
+        ${statusTile(t("memory"), formatValue(hw.system?.memory_usage_percent, " %"), Number(hw.system?.memory_usage_percent || 0) > 85 ? "warn" : "", formatValue(hw.system?.memory_size_gib, " GiB"), "memory")}
         ${hw.system?.processor_temperature_c == null
-          ? statusTile(t("temperature"), "–", "", t("noTemperatureSensor"))
-          : statusTile(t("temperature"), formatValue(hw.system.processor_temperature_c, " °C"), Number(hw.system.processor_temperature_c) >= 75 ? "warn" : "", hw.device?.model && hw.device.model !== "Generic" ? hw.device.model : "")}
-        ${statusTile("MQTT", formatMQTTState(mqtt.state), mqtt.connected ? "ok" : mqtt.state === "auth_error" || mqtt.state === "error" ? "bad" : "", humanizeMessage(mqtt.last_error) || (cfg.mqtt?.enabled ? cfg.mqtt?.url || "" : t("notConfigured")))}
+          ? statusTile(t("temperature"), "–", "", t("noTemperatureSensor"), "thermo")
+          : statusTile(t("temperature"), formatValue(hw.system.processor_temperature_c, " °C"), Number(hw.system.processor_temperature_c) >= 75 ? "warn" : "", hw.device?.model && hw.device.model !== "Generic" ? hw.device.model : "", "thermo")}
+        ${statusTile("MQTT", formatMQTTState(mqtt.state), mqtt.connected ? "ok" : mqtt.state === "auth_error" || mqtt.state === "error" ? "bad" : "", humanizeMessage(mqtt.last_error) || (cfg.mqtt?.enabled ? cfg.mqtt?.url || "" : t("notConfigured")), "signal")}
       </section>
 
       ${renderToday()}
@@ -182,6 +182,7 @@ function renderUpdateNotice() {
   const update = state.update || {};
   if (!update.update_available) return "";
   return `<section class="update-notice" role="status">
+    <i class="update-icon" aria-hidden="true">${icon("download", 20)}</i>
     <div><strong>${esc(t("updateAvailable"))}: ${esc(update.latest_version || "")}</strong><span>${esc(t("dashboardUpdateHint"))}</span></div>
     <button class="primary" data-view="device-maintenance">${esc(t("openUpdate"))}</button>
   </section>`;

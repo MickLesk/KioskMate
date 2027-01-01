@@ -1,5 +1,5 @@
 /* Design tokens (light/dark theme variables) and base element reset.
-   Load order: tokens.css, layout.css, components.css, views.css. */
+   Load order: tokens.css, layout.css, components.css, views.css, polish.css. */
 
 :root {
   color-scheme: dark;

@@ -4,7 +4,7 @@
 import { showPageNow, synchronizeKioskWorkflow } from "./actions-kiosk.js";
 import { checked, cloneConfig, closeModal, offerUndo, thumbnailImg, esc, field, formatDuration, isDirty, markDirty, openModal, postJSON, renderApp, renderAppIfIdle, secondsToDuration, selectHtml, state, switchHtml, t, toast, val } from "./app-core.js";
 import { icon } from "./icons.js";
-import { button, collectPages, isLocalSource, normalizePages, sourceMark, stateBanner, validationError } from "./renderers.js";
+import { button, collectPages, isLocalSource, normalizePages, sourceBadge, stateBanner, validationError } from "./renderers.js";
 import { clock, insertTone as toneOf, renderTimeline } from "./timeline.js";
 import { clockField, describeClock, isScheduleClock, isSunClock, readClock, resolveClock } from "./clock.js";
 import { displayModeLabel, localPageSummary } from "./view-kiosk.js";
@@ -161,7 +161,7 @@ export function renderProgram() {
             <li class="base-row ${page.display_mode === "schedule" ? "is-window" : "is-rotation"} ${page.page_id === activeID ? "on-screen" : ""}" draggable="true" data-sequence-index="${index}">
               <span class="drag-handle" title="${esc(t("dragToReorder"))}" aria-hidden="true">${icon("grip", 16)}</span>
               <span class="step-number">${position + 1}</span>
-              ${thumbnailImg(page.page_id, "base-thumb") || `<span class="source-mark">${esc(sourceMark(page.source_type))}</span>`}
+              ${thumbnailImg(page.page_id, "base-thumb") || `${sourceBadge(page.source_type)}`}
               <div class="base-copy">
                 <strong>${esc(page.name || page.url)}${page.page_id === activeID ? ` <span class="live-badge">${esc(t("onScreenNow"))}</span>` : ""}</strong>
                 <span>${esc(pageHost(page))}</span>
@@ -182,7 +182,7 @@ export function renderProgram() {
           ${others.length ? `<div class="other-pages">
             <h4>${esc(t("otherPages"))}</h4>
             <ul>${others.map(({ page, index }) => `<li>
-              <span class="source-mark">${esc(sourceMark(page.source_type))}</span>
+              ${sourceBadge(page.source_type)}
               <div><strong>${esc(page.name || page.url)}</strong><span>${esc(page.disabled ? t("disabled") : displayModeLabel(page.display_mode))}${usedByInserts(page.page_id)}</span></div>
               <div class="actions">
                 ${page.disabled ? "" : `<button data-page-show-id="${esc(page.page_id)}" data-busy="page-show-${esc(page.page_id)}">${esc(t("showNow"))}</button>`}

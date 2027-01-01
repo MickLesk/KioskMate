@@ -61,7 +61,7 @@ func TestIndexUsesVersionedAssetsAndVisibleBootstrap(t *testing.T) {
 	}
 	// The stylesheets are cascade layers and must load in this order.
 	last := -1
-	for _, name := range []string{"tokens.css", "layout.css", "components.css", "views.css"} {
+	for _, name := range []string{"tokens.css", "layout.css", "components.css", "views.css", "polish.css"} {
 		link := `<link rel="stylesheet" href="/assets/` + name + `?v=0.7.1" />`
 		at := strings.Index(body, link)
 		if at < 0 {

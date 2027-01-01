@@ -1,6 +1,7 @@
 import { formatSchedulerReason } from "./actions-core.js";
 import { checked, esc, field, setMessageFilter, formatDate, formatDuration, formatValue, secondsToDuration, selectHtml, state, t, val } from "./app-core.js";
 import { KioskMateUI } from "./ui-components.js";
+import { icon } from "./icons.js";
 
 function renderPages(pages) {
         if (!pages.length) {
@@ -482,8 +483,8 @@ function renderPages(pages) {
         return `<div class="metric"><span class="muted">${esc(title)}</span><strong>${esc(value)}</strong><span class="hint">${esc(hint)}</span></div>`;
       }
 
-      export function statusTile(title, value, stateClass = "", meta = "") {
-        return `<div class="status-tile ${esc(stateClass)}"><span>${esc(title)}</span><strong>${esc(value)}</strong><small>${esc(meta)}</small></div>`;
+      export function statusTile(title, value, stateClass = "", meta = "", iconName = "") {
+        return `<div class="status-tile ${esc(stateClass)}${iconName ? " has-icon" : ""}">${iconName ? `<i class="status-icon" aria-hidden="true">${icon(iconName, 18)}</i>` : ""}<span>${esc(title)}</span><strong>${esc(value)}</strong><small>${esc(meta)}</small></div>`;
       }
 
 	  export function renderTelemetryChart(samples) {
@@ -553,7 +554,7 @@ function renderPages(pages) {
 
       export function stateBanner(tone, title, message, action = "") {
         return `<section class="state-banner ${esc(tone)}" role="status">
-          <div class="state-indicator" aria-hidden="true"></div>
+          <div class="state-indicator" aria-hidden="true">${icon(tone === "ok" ? "check" : tone === "bad" || tone === "warn" ? "warn" : "info", 18)}</div>
           <div><strong>${esc(title)}</strong><span>${esc(message)}</span></div>
           ${action ? `<div class="actions">${action}</div>` : ""}
         </section>`;
@@ -591,8 +592,12 @@ function renderPages(pages) {
         return LOCAL_SOURCES.includes(type);
       }
 
-      export function sourceMark(type) {
-        return { home_assistant: "HA", clock: "CLK", slideshow: "IMG", html: "HTML", weather: "WX", countdown: "CNT", news: "RSS", camera: "CAM", immich: "IMM" }[type] || "WEB";
+      // Icon badge for a page source. The text mark stays as a tooltip, the
+      // label next to it names the source for screen readers.
+      const SOURCE_ICONS = { home_assistant: "home", clock: "clock", slideshow: "image", html: "code", weather: "weather", countdown: "hourglass", news: "rss", camera: "camera", immich: "images" };
+      export function sourceBadge(type, size = 18) {
+        const known = SOURCE_ICONS[type] ? type : "url";
+        return `<span class="source-mark src-${esc(known)}" title="${esc(sourceLabel(type))}">${icon(SOURCE_ICONS[type] || "globe", size)}</span>`;
       }
 
       export function sourceLabel(type) {

@@ -1931,7 +1931,7 @@
 
 .base-row {
   display: grid;
-  grid-template-columns: 20px 28px 44px minmax(0, 1.2fr) minmax(0, 1fr) auto;
+  grid-template-columns: 20px 28px 44px minmax(0, 1fr) minmax(330px, auto) auto;
   align-items: center;
   gap: 12px;
   padding: 10px 12px;
@@ -2730,7 +2730,8 @@
 }
 
 .inline-window input[type="time"] {
-  width: 6.6em;
+  width: 7.4rem;
+  min-width: 7.4rem;
 }
 
 .inline-window input,
